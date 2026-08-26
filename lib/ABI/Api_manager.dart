@@ -40,4 +40,19 @@ class ApiManager {
     }
 
   }
+  static Future<NewsResponse> getNewsBySearch(String Search)async{
+    try{
+      Uri url = Uri.https(ApiConstant.baseUrl,ApiConstant.endpoint2, {
+        'apiKey' : ApiConstant.apiKey,
+        'q' : Search
+      });
+      var response = await http.get(url);
+      var json = jsonDecode(response.body);
+
+      return NewsResponse.fromJson(json);
+    }catch(e){
+      rethrow;
+    }
+
+  }
 }
